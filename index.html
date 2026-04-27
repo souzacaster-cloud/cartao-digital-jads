@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. José Antônio de Souza | Psicólogo TCC</title>
+    <meta name="description" content="Cartão Digital Interativo - Dr. José Antônio de Souza. Especialista em TCC em Rio das Ostras.">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --azul-petroleo: #0A192F;
+            --azul-claro: #112240;
+            --prata-chumbo: #8E9AAF;
+            --texto-prata: #C0C0C0;
+            --branco-off: #F5F5F5;
+            --accent: #64FFDA; /* Toque sutil de modernidade */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--azul-petroleo);
+            color: var(--branco-off);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: linear-gradient(180deg, var(--azul-petroleo) 0%, var(--azul-claro) 100%);
+            min-height: 100vh;
+            padding-bottom: 40px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: url('https://www.transparenttextures.com/patterns/linen.png');
+        }
+
+        .selo-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #8E9AAF 0%, #4D4D4D 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border: 2px solid var(--prata-chumbo);
+        }
+
+        .selo-container span {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            color: var(--azul-petroleo);
+            font-weight: bold;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .sub-cargo {
+            font-size: 0.9rem;
+            color: var(--prata-chumbo);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .frase-impacto {
+            font-style: italic;
+            font-weight: 300;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            border-top: 1px solid rgba(142, 154, 175, 0.3);
+            display: inline-block;
+            padding-top: 10px;
+        }
+
+        /* BOTÕES INTERATIVOS */
+        .links-container {
+            padding: 0 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(192, 192, 192, 0.2);
+            padding: 16px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--texto-prata);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+            border-color: var(--prata-chumbo);
+        }
+
+        .btn i {
+            width: 30px;
+            font-size: 1.3rem;
+            margin-right: 15px;
+            color: var(--prata-chumbo);
+        }
+
+        .btn span { font-weight: 400; font-size: 0.95rem; }
+
+        /* ESPECIALIDADES */
+        .secao { padding: 40px 30px 20px; }
+        .titulo-secao {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--prata-chumbo);
+        }
+
+        .grid-especialidades {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .card-esp {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .card-esp:hover { border-bottom-color: var(--prata-chumbo); }
+        .card-esp i { font-size: 1.5rem; color: var(--prata-chumbo); margin-bottom: 10px; display: block; }
+        .card-esp p { font-size: 0.8rem; font-weight: 300; }
+
+        /* DIFERENCIAIS TCC */
+        .bloco-tcc {
+            background: rgba(142, 154, 175, 0.1);
+            margin: 20px 30px;
+            padding: 25px;
+            border-radius: 20px;
+            border-left: 4px solid var(--prata-chumbo);
+        }
+
+        .item-tcc { display: flex; align-items: flex-start; margin-bottom: 12px; gap: 10px; }
+        .item-tcc i { color: var(--prata-chumbo); font-size: 0.9rem; margin-top: 3px; }
+        .item-tcc span { font-size: 0.85rem; line-height: 1.4; opacity: 0.9; }
+
+        /* FLOATING ACTION */
+        .btn-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            z-index: 100;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.75rem;
+            color: var(--prata-chumbo);
+            opacity: 0.6;
+        }
+
+        .qr-area { margin-bottom: 20px; }
+        .qr-area i { font-size: 2rem; margin-bottom: 5px; display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="https://wa.me/5522981080985" class="btn-float">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+        <header data-aos="fade-down">
+            <div class="selo-container">
+                <span>JADS</span>
+            </div>
+            <h1>JOSÉ ANTÔNIO DE SOUZA</h1>
+            <p class="sub-cargo">Psicólogo Clínico | TCC</p>
+            <p class="frase-impacto">“Cuidar da mente também é evoluir.”</p>
+        </header>
+
+        <main>
+            <div class="links-container" data-aos="fade-up">
+                <a href="https://wa.me/5522981080985" class="btn">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Agendar Sessão (WhatsApp)</span>
+                </a>
+                <a href="https://instagram.com/psicologo.jose.souza" class="btn">
+                    <i class="fab fa-instagram"></i>
+                    <span>Acompanhe no Instagram</span>
+                </a>
+                <a href="tel:+5522981080985" class="btn">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Chamada Direta (Emergência)</span>
+                </a>
+                <a href="mailto:psicologo.jose.souza@gmail.com" class="btn">
+                    <i class="far fa-envelope"></i>
+                    <span>Enviar E-mail Profissional</span>
+                </a>
+                <a href="https://maps.google.com/?q=Rio+das+Ostras+RJ" class="btn">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Localização em Rio das Ostras</span>
+                </a>
+            </div>
+
+            <section class="secao" data-aos="fade-up">
+                <h2 class="titulo-secao">Especialidades</h2>
+                <div class="grid-especialidades">
+                    <div class="card-esp">
+                        <i class="fas fa-brain"></i>
+                        <p>Ansiedade & Pânico</p>
+                    </div>
+                    <div class="card-esp">
+                        <i class="fas fa-heart"></i>
+                        <p>Autoestima</p>
+                    </div>
+                    <div class="card-esp">
+                        <i class="fas fa-users"></i>
+                        <p>Relacionamentos</p>
+                    </div>
+                    <div class="card-esp">
+                        <i class="fas fa-laptop-house"></i>
+                        <p>Terapia Online</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bloco-tcc" data-aos="zoom-in">
+                <div class="item-tcc">
+                    <i class="fas fa-check-circle"></i>
+                    <span><b>Abordagem TCC:</b> Estratégias práticas e focadas na resolução de problemas.</span>
+                </div>
+                <div class="item-tcc">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Atendimento humanizado com escuta acolhedora.</span>
+                </div>
+                <div class="item-tcc">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Compromisso absoluto com o sigilo e ética profissional.</span>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="qr-area">
+                <i class="fas fa-qrcode"></i>
+                <p>Escaneie para salvar contato</p>
+            </div>
+            <p>CRP: 05/86158</p>
+            <p>© 2026 Dr. José Antônio de Souza. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        // Pequena animação de clique nos botões
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => this.style.transform = 'scale(1)', 100);
+            });
+        });
+    </script>
+</body>
+</html>
